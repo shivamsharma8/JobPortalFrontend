@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hireconnect-frontend
+  namespace: hireconnect
+spec:
+  selector:
+    app: hireconnect-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+  type: ClusterIP

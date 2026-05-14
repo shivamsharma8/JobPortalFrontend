@@ -1,0 +1,147 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+
+// Monochromatic-Analogous Palette (20% Primary Blue)
+$hire-connect-primary-map: (
+  50: #e3f2fd,
+  100: #bbdefb,
+  200: #90caf9,
+  300: #64b5f6,
+  400: #42a5f5,
+  500: #2196f3,
+  600: #1e88e5,
+  700: #1976d2,
+  800: #1565c0,
+  900: #0d47a1,
+  A100: #82b1ff,
+  A200: #448aff,
+  A400: #2979ff,
+  A700: #2a3eb1,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: rgba(black, 0.87),
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A100: rgba(black, 0.87),
+    A200: white,
+    A400: white,
+    A700: white,
+  )
+);
+
+// Accent Palette (10% Teal)
+$hire-connect-accent-map: (
+  50: #e0f2f1,
+  100: #b2dfdb,
+  200: #80cbc4,
+  300: #4db6ac,
+  400: #26a69a,
+  500: #009688,
+  600: #00897b,
+  700: #00796b,
+  800: #00695c,
+  900: #004d40,
+  A100: #a7ffeb,
+  A200: #64ffda,
+  A400: #1de9b6,
+  A700: #00bfa5,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: rgba(black, 0.87),
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A100: rgba(black, 0.87),
+    A200: rgba(black, 0.87),
+    A400: rgba(black, 0.87),
+    A700: rgba(black, 0.87),
+  )
+);
+
+$hire-connect-primary: mat.define-palette($hire-connect-primary-map, 500);
+$hire-connect-accent: mat.define-palette($hire-connect-accent-map, A400, A100, A700);
+$hire-connect-warn: mat.define-palette(mat.$red-palette);
+
+// Typography Config
+$custom-typography: mat.define-typography-config(
+  $font-family: 'Roboto, "Helvetica Neue", sans-serif',
+  $headline-1: mat.define-typography-level(24px, 32px, 500),
+  $body-1: mat.define-typography-level(12px, 20px, 400),
+  $button: mat.define-typography-level(13px, 14px, 500),
+);
+
+// Create the theme object
+$hire-connect-theme: mat.define-light-theme((
+  color: (
+    primary: $hire-connect-primary,
+    accent: $hire-connect-accent,
+    warn: $hire-connect-warn,
+  ),
+  typography: $custom-typography,
+  density: 0
+));
+
+// Include theme styles for core and each component used in your app.
+@include mat.all-component-themes($hire-connect-theme);
+
+/* Global CSS Variables & 70% Neutral Palette */
+:root {
+  --surface-color: #f8f9fa;
+  --background-color: #f1f3f5;
+  --border-color: #dee2e6;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  
+  /* Semantic Colors */
+  --color-success: #2e7d32;
+  --color-warning: #ed6c02;
+  --color-error: #d32f2f;
+  --color-disabled: #bdbdbd;
+
+  /* Fonts */
+  --font-h1: 500 24px/1.2 'Roboto', sans-serif;
+  --font-body: 400 12px/1.5 'Roboto', sans-serif;
+  --font-label: 500 13px/1.2 'Roboto', sans-serif;
+}
+
+/* Tailwind base + Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+}
+
+/* Base Headings */
+h1 { font: var(--font-h1); }
+
+/* Custom utility classes */
+.badge-success { background-color: var(--color-success); color: white; }
+.badge-warning { background-color: var(--color-warning); color: white; }
+.badge-error { background-color: var(--color-error); color: white; }
+.badge-disabled { background-color: var(--color-disabled); color: rgba(0,0,0,0.87); }

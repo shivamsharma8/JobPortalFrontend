@@ -1,0 +1,19 @@
+{
+  "s3": {
+    "bucketName": "my-hire-connect-bucket",
+    "region": "us-east-1",
+    "staticWebsiteHosting": true,
+    "indexDocument": "index.html",
+    "errorDocument": "index.html"
+  },
+  "cloudfront": {
+    "enabled": true,
+    "distributionId": "E123ABC456DEF",
+    "domainName": "my-hire-connect.cloudfront.net"
+  },
+  "caching": {
+    "defaultTTL": 3600,
+    "maxTTL": 86400,
+    "indexHtmlTTL": 0
+  }
+}

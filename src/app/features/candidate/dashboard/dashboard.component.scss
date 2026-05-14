@@ -1,0 +1,6 @@
+/* Layout and spacing handled by Tailwind utilities; keep minimal overrides here */
+.dashboard { }
+
+@media (max-width: 900px) {
+  .dashboard { gap: 1rem; }
+}

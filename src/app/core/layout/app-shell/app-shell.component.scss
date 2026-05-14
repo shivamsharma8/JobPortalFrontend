@@ -1,0 +1,11 @@
+
+:host {
+	display: block;
+	min-height: 100vh;
+}
+
+/* Minimal component styles retained where necessary */
+:host { display: block; }
+
+/* small helper to ensure full height layout when needed */
+.fill-viewport { min-height: 100vh; }
